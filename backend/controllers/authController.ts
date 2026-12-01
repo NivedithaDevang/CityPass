@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import { db } from "../config/database.js";
 import { saltRounds } from "../config/env.js";
 import { createUser, findUserByEmail } from "../models/authModel.js";
