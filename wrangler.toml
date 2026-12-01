@@ -1,10 +1,9 @@
-name = "citypass"
-main = "backend/server.ts"
-compatibility_date = "2026-01-01"
+name = "citypassweb"
+main = "backend/server.js"
+compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 
-[assets]
-directory = "./frontend/dist"
-binding = "ASSETS"
-not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
+[[d1_databases]]
+binding = "DB"
+database_name = "citypass"
+database_id = "cca1c1d1-3d7f-47d0-b9b5-3dbe1fe6f681"
