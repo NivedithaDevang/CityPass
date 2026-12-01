@@ -1,20 +1,11 @@
-import dotenv from "dotenv";
-dotenv.config();
+import { env } from "cloudflare:workers";
 
-export const database = {
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  port: Number(process.env.DB_PORT),
-};
-
-export const SERVER_PORT = process.env.PORT;
+export const SERVER_PORT = env.PORT || 5000;
 
 export const saltRounds = 10;
 
-export const REACTURL = process.env.REACT_URL;
+export const REACTURL = env.REACT_URL;
 
-export const JWT_SECRET = process.env.JWT_SECRET;
+export const JWT_SECRET = env.JWT_SECRET;
 
-export const ADMIN_SECRET_KEY = process.env.ADMIN_SECRET_KEY;
+export const ADMIN_SECRET_KEY = env.ADMIN_SECRET_KEY;
