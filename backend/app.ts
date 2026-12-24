@@ -7,10 +7,24 @@ import routes from "./routes/v1/index.js";
 
 const app: Application = express();
 
+const allowedOrigins = [
+  REACTURL,
+  "https://citypass.pages.dev",
+  "http://localhost:5173",
+  "http://localhost:5174",
+].filter(Boolean);
+
 const corsOptions: CorsOptions = {
-  origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
-    // Allows requests without origin (e.g., Postman/mobile apps) or matching frontend URL
-    if (!origin || origin === REACTURL) {
+  origin: (
+    origin: string | undefined,
+    callback: (err: Error | null, allow?: boolean) => void
+  ) => {
+    // Allow requests without origin (Postman/mobile) or matching Pages/local origins
+    if (
+      !origin ||
+      allowedOrigins.includes(origin) ||
+      origin.endsWith(".citypass.pages.dev")
+    ) {
       callback(null, true);
     } else {
       callback(new Error("Not allowed by CORS"));
