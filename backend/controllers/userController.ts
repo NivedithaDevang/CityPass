@@ -14,7 +14,7 @@ import cloudinary from "../config/cloudinary.js";
 import { NextFunction, Request, Response } from "express";
 import { RowDataPacket } from "mysql2";
 import { db } from "../config/database.js";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import { saltRounds } from "../config/env.js";
 import { generateUserToken } from "../middleware/tokenMiddleware.js";
 import AppError from "../types/appError.js";
